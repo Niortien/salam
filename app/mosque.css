@@ -1,0 +1,2124 @@
+/* ================================================================
+   MOSQUÉE SALAM — Design System
+   Palette: Ivoire (#F5F0E8) · Encre (#0D0D0D) · Terracotta (#C4622D)
+   Typographie: Cormorant Garamond + Noto Naskh Arabic
+   ================================================================ */
+
+/* ── TOKENS ─────────────────────────────────────────────────────── */
+:root {
+  --ivory:          #F5F0E8;
+  --ivory-dark:     #EBE4D5;
+  --ink:            #0D0D0D;
+  --ink-60:         rgba(13,13,13,.6);
+  --ink-30:         rgba(13,13,13,.3);
+  --ink-10:         rgba(13,13,13,.08);
+  --terracotta:     #C4622D;
+  --terracotta-15:  rgba(196,98,45,.15);
+  --terracotta-08:  rgba(196,98,45,.08);
+  --ivory-on-ink:   rgba(245,240,232,.9);
+  --ivory-dim:      rgba(245,240,232,.5);
+
+  --font-serif:     'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
+  --font-arabic:    'Noto Naskh Arabic', 'Traditional Arabic', serif;
+
+  --ease-smooth:    cubic-bezier(.25,1,.5,1);
+  --ease-expo:      cubic-bezier(.87,0,.13,1);
+
+  --section-pad-y:  clamp(5rem, 12vw, 10rem);
+  --container-w:    min(90rem, 100% - 4rem);
+}
+
+/* ── BASE ────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.85;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  /* Subtle paper noise texture via CSS */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ── THRESHOLD (LANDING) ─────────────────────────────────────────── */
+.threshold {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ink);
+  overflow: hidden;
+}
+
+.threshold__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 30%,
+    rgba(196,98,45,.07) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.threshold__geo {
+  position: absolute;
+  inset: -10%;
+  opacity: .5;
+  pointer-events: none;
+  color: var(--ivory);
+}
+
+.threshold__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  max-width: 56rem;
+  width: 100%;
+}
+
+.threshold__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.threshold__title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 600;
+  color: var(--ivory);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  margin: 0;
+  direction: rtl;
+}
+
+.threshold__title-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 0.55em;
+  color: var(--terracotta);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.threshold__location {
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  color: var(--ivory-dim);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+  margin: 0;
+}
+
+.threshold__divider {
+  width: 1px;
+  height: 4rem;
+  background: linear-gradient(to bottom, transparent, var(--terracotta), transparent);
+  margin: 0 auto 2.5rem;
+}
+
+/* Countdown */
+.threshold__next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.threshold__next-label {
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  color: var(--ivory-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.threshold__next-name {
+  color: var(--ivory-on-ink);
+  font-weight: 500;
+}
+
+.threshold__next-ar {
+  font-family: var(--font-arabic);
+  font-size: 1.1em;
+}
+
+.threshold__countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  font-weight: 300;
+  color: var(--ivory);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.threshold__countdown-group {
+  display: flex;
+  gap: 0.05em;
+}
+
+.threshold__digit {
+  display: inline-block;
+  min-width: 0.6em;
+  text-align: center;
+}
+
+.threshold__sep {
+  color: var(--terracotta);
+  margin: 0 0.1em;
+  opacity: 0.7;
+}
+
+/* Scroll indicator */
+.threshold__scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.threshold__scroll-track {
+  width: 1px;
+  height: 3.5rem;
+  background: var(--ink-30);
+  position: relative;
+  overflow: hidden;
+}
+
+.threshold__scroll-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  margin-left: -1px;
+}
+
+.threshold__scroll-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+}
+
+/* ── PRAYER TIMES ────────────────────────────────────────────────── */
+.prayers {
+  position: relative;
+  background-color: var(--ivory);
+  padding: var(--section-pad-y) 0;
+  overflow: hidden;
+}
+
+.prayers__geo-accent {
+  position: absolute;
+  top: -5%;
+  right: -5%;
+  width: 30%;
+  opacity: 0.6;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.prayers__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 52rem;
+}
+
+.prayers__header {
+  margin-bottom: 3rem;
+}
+
+.prayers__header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.prayers__hijri {
+  font-size: 0.85rem;
+  color: var(--ink-60);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.prayers__city {
+  font-size: 0.8rem;
+  color: var(--ink-30);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.prayers__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.prayers__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.prayers__title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+  color: var(--ink);
+  display: block;
+  direction: rtl;
+  line-height: 1.4;
+}
+
+.prayers__title-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  display: block;
+}
+
+/* Live countdown mini */
+.prayers__live-countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-60);
+}
+
+.prayers__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  display: inline-block;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.prayers__live-label {
+  letter-spacing: 0.05em;
+}
+
+.prayers__live-time {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+
+.prayers__divider {
+  height: 1px;
+  background: var(--ink-10);
+  margin-bottom: 0;
+}
+
+/* Prayer rows — cockpit style */
+.prayers__list {
+  border-top: 1px solid var(--ink-10);
+}
+
+.prayer-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 1.5rem;
+  border-bottom: 1px solid var(--ink-10);
+  cursor: default;
+  transition: background-color 0.3s var(--ease-smooth);
+  overflow: hidden;
+}
+
+.prayer-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--terracotta-08);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.prayer-row:hover::before {
+  opacity: 1;
+}
+
+.prayer-row__accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: 0 2px 2px 0;
+}
+
+.prayer-row--active {
+  background: var(--terracotta-15);
+}
+
+.prayer-row--active .prayer-row__accent {
+  transform: scaleX(1);
+}
+
+.prayer-row--active .prayer-row__time-value {
+  color: var(--terracotta);
+}
+
+.prayer-row__names {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.prayer-row__ar {
+  font-family: var(--font-arabic);
+  font-size: 1.3rem;
+  font-weight: 500;
+  direction: rtl;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.prayer-row__fr {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+
+.prayer-row__label {
+  font-size: 0.75rem;
+  color: var(--ink-30);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+.prayer-row__time {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.prayer-row__time-value {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+
+.prayer-row__next-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  border: 1px solid var(--terracotta);
+  border-radius: 0;
+  padding: 0.15em 0.5em;
+}
+
+.prayer-row__active-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  animation: pulse-ring 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.prayers__error {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--ink-60);
+  font-style: italic;
+}
+
+.prayers__footer {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.prayers__method {
+  font-size: 0.75rem;
+  color: var(--ink-30);
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+/* ── KHUTBAH ─────────────────────────────────────────────────────── */
+.khutbah {
+  background-color: var(--ink);
+  padding: var(--section-pad-y) 0;
+  color: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.khutbah__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 64rem;
+}
+
+.khutbah__status {
+  margin-bottom: 2rem;
+}
+
+.khutbah__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35em 0.85em;
+  border: 1px solid;
+}
+
+.khutbah__badge--live {
+  color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.khutbah__badge--replay {
+  color: var(--ivory-dim);
+  border-color: rgba(245,240,232,.2);
+}
+
+.khutbah__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+.khutbah__header {
+  margin-bottom: 3rem;
+}
+
+.khutbah__title {
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.khutbah__title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 500;
+  direction: rtl;
+  display: block;
+  color: var(--ivory);
+}
+
+.khutbah__title-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  display: block;
+}
+
+.khutbah__subtitle {
+  font-size: 0.9rem;
+  color: var(--ivory-dim);
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+/* Video player */
+.khutbah__player-wrap {
+  margin-bottom: 4rem;
+}
+
+.khutbah__player-inner {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  background: #111;
+  overflow: hidden;
+}
+
+.khutbah__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.khutbah__player-label {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ivory-dim);
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+/* Archives */
+.khutbah__archives-title {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin: 0 0 1.5rem;
+}
+
+.khutbah__archives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(245,240,232,.1);
+}
+
+.khutbah__archive-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid rgba(245,240,232,.1);
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  color: var(--ivory);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s;
+  width: 100%;
+}
+
+.khutbah__archive-item:hover,
+.khutbah__archive-item--active {
+  background: rgba(245,240,232,.05);
+}
+
+.khutbah__archive-item--active {
+  border-left: 2px solid var(--terracotta);
+  padding-left: calc(1rem - 2px);
+}
+
+.khutbah__archive-index {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--ivory-dim);
+  flex-shrink: 0;
+  padding-top: 0.2em;
+  letter-spacing: 0.05em;
+}
+
+.khutbah__archive-content {
+  flex: 1;
+}
+
+.khutbah__archive-ar {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  direction: rtl;
+  margin: 0 0 0.2rem;
+  color: var(--ivory);
+}
+
+.khutbah__archive-fr {
+  font-size: 0.9rem;
+  margin: 0 0 0.35rem;
+  color: var(--ivory-on-ink);
+  font-style: italic;
+}
+
+.khutbah__archive-meta {
+  font-size: 0.75rem;
+  color: var(--ivory-dim);
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.khutbah__archive-arrow {
+  color: var(--terracotta);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.khutbah__archive-item:hover .khutbah__archive-arrow,
+.khutbah__archive-item--active .khutbah__archive-arrow {
+  transform: translateX(4px);
+}
+
+/* ── COMMUNITY ───────────────────────────────────────────────────── */
+.community {
+  background-color: var(--ivory-dark);
+  padding: var(--section-pad-y) 0;
+  position: relative;
+}
+
+.community__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 60rem;
+}
+
+.community__header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.community__title {
+  margin: 0 0 1rem;
+}
+
+.community__title-ar {
+  display: block;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 500;
+  direction: rtl;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.community__title-fr {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  margin-top: 0.3rem;
+}
+
+.community__subtitle {
+  font-size: 1rem;
+  color: var(--ink-60);
+  max-width: 36rem;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Category filters */
+.community__filters {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+  border: 1px solid var(--ink-10);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.community__filter-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-right: 1px solid var(--ink-10);
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink-60);
+  transition: background 0.25s, color 0.25s;
+  gap: 0.1rem;
+}
+
+.community__filter-btn:last-child {
+  border-right: none;
+}
+
+.community__filter-btn--active {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.community__filter-fr {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--font-serif);
+}
+
+.community__filter-ar {
+  font-family: var(--font-arabic);
+  font-size: 0.85rem;
+  direction: rtl;
+}
+
+/* Activities vertical timeline */
+.community__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.activity-item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+  position: relative;
+}
+
+.activity-item--offset {
+  margin-left: clamp(0, 8%, 6rem);
+}
+
+.activity-item__connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.3rem;
+}
+
+.activity-item__node {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-30);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.activity-item--accent .activity-item__node {
+  background: var(--terracotta);
+  box-shadow: 0 0 0 4px var(--terracotta-15);
+}
+
+.activity-item__line {
+  width: 1px;
+  flex: 1;
+  background: var(--ink-10);
+  margin-top: 0.5rem;
+}
+
+.activity-item__body {
+  padding-bottom: 1rem;
+}
+
+.activity-item__tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.activity-item__title-ar {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  direction: rtl;
+  color: var(--ink-60);
+  margin: 0 0 0.3rem;
+}
+
+.activity-item__title-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.activity-item__schedule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.activity-item__days {
+  font-size: 0.8rem;
+  color: var(--ink-60);
+  letter-spacing: 0.04em;
+}
+
+.activity-item__sep {
+  color: var(--ink-30);
+}
+
+.activity-item__time {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+}
+
+.activity-item__desc {
+  font-size: 0.9rem;
+  color: var(--ink-60);
+  line-height: 1.8;
+  margin: 0;
+  max-width: 38rem;
+}
+
+/* ── HISTORY (SCROLLYTELLING) ────────────────────────────────────── */
+.history {
+  position: relative;
+  background-color: var(--ivory);
+  padding: var(--section-pad-y) 0;
+  overflow: hidden;
+}
+
+.history__geo-bg {
+  position: absolute;
+  right: -15%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 55%;
+  opacity: 0.04;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.history__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 54rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Intro */
+.history__intro {
+  margin-bottom: clamp(4rem, 10vw, 8rem);
+}
+
+.history__intro-eyebrow {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  color: var(--terracotta);
+  direction: rtl;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.history__intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+}
+
+.history__intro-title em {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+.history__intro-text {
+  font-size: 1.05rem;
+  color: var(--ink-60);
+  max-width: 36rem;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* Chapters */
+.history__chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  margin-bottom: 6rem;
+}
+
+.history__chapter {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 2rem;
+  position: relative;
+}
+
+.history__chapter--right {
+  margin-left: clamp(0, 10%, 8rem);
+}
+
+.history__chapter-line {
+  width: 1px;
+  background: linear-gradient(to bottom, var(--terracotta), transparent);
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  bottom: -5rem;
+}
+
+.history__chapter:last-child .history__chapter-line {
+  display: none;
+}
+
+.history__chapter-inner {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 2rem;
+  grid-column: 1 / -1;
+}
+
+.history__chapter-number {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--terracotta);
+  letter-spacing: 0.15em;
+  padding-top: 0.3em;
+  display: block;
+  flex-shrink: 0;
+}
+
+.history__chapter-content {
+  flex: 1;
+}
+
+.history__chapter-title-ar {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  direction: rtl;
+  color: var(--ink-30);
+  margin: 0 0 0.4rem;
+}
+
+.history__chapter-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 400;
+  font-style: italic;
+  margin: 0 0 1rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.history__chapter-text {
+  font-size: 1rem;
+  color: var(--ink-60);
+  line-height: 1.9;
+  margin: 0;
+  max-width: 36rem;
+}
+
+/* Closing quote */
+.history__closing {
+  border-left: 3px solid var(--terracotta);
+  padding: 1.5rem 2rem;
+  background: var(--terracotta-08);
+}
+
+.history__quote {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  direction: rtl;
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+  quotes: none;
+}
+
+.history__quote-translation {
+  font-size: 0.9rem;
+  color: var(--ink-60);
+  font-style: italic;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.history__quote-translation cite {
+  font-size: 0.8rem;
+  color: var(--ink-30);
+  letter-spacing: 0.08em;
+  font-style: normal;
+}
+
+/* ── CONTACT ─────────────────────────────────────────────────────── */
+.contact {
+  background-color: var(--ink);
+  color: var(--ivory);
+  padding: var(--section-pad-y) 0 0;
+}
+
+.contact__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 64rem;
+  padding-bottom: var(--section-pad-y);
+}
+
+.contact__header {
+  margin-bottom: 4rem;
+}
+
+.contact__eyebrow {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  color: var(--terracotta);
+  direction: rtl;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.contact__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact__title-line--italic {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+/* Form layout */
+.contact__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 48rem) {
+  .contact__body {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* Form */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.contact__form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+}
+
+.contact__input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(245,240,232,.2);
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  padding: 0.6rem 0;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+
+.contact__input::placeholder {
+  color: rgba(245,240,232,.25);
+}
+
+.contact__input:focus {
+  border-color: var(--terracotta);
+}
+
+.contact__textarea {
+  resize: vertical;
+  min-height: 7rem;
+  line-height: 1.7;
+}
+
+.contact__submit {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid var(--ivory-dim);
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  padding: 0.8rem 2rem;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+  margin-top: 0.5rem;
+}
+
+.contact__submit:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.contact__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contact__success {
+  padding: 2rem 0;
+}
+
+.contact__success-ar {
+  font-family: var(--font-arabic);
+  font-size: 1.5rem;
+  direction: rtl;
+  color: var(--terracotta);
+  margin: 0 0 0.75rem;
+}
+
+.contact__success-fr {
+  font-size: 0.95rem;
+  color: var(--ivory-dim);
+  line-height: 1.8;
+}
+
+/* Aside */
+.contact__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact__info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact__info-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  font-weight: 300;
+  margin: 0;
+}
+
+.contact__info-text {
+  font-size: 0.9rem;
+  color: var(--ivory);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Donation */
+.contact__donation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact__donation-separator {
+  height: 1px;
+  background: rgba(245,240,232,.1);
+}
+
+.contact__donation-text {
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.contact__donation-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: var(--terracotta);
+  border: 1px solid rgba(196,98,45,.4);
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: border-color 0.3s, background 0.3s;
+  width: fit-content;
+}
+
+.contact__donation-btn:hover {
+  border-color: var(--terracotta);
+  background: var(--terracotta-15);
+}
+
+.contact__donation-ar {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  direction: rtl;
+}
+
+/* Social */
+.contact__social {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.contact__social-link {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+  padding-bottom: 2px;
+}
+
+.contact__social-link:hover {
+  color: var(--ivory);
+  border-color: var(--terracotta);
+}
+
+/* Footer */
+.contact__footer {
+  border-top: 1px solid rgba(245,240,232,.08);
+  padding: 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact__footer-ar {
+  font-family: var(--font-arabic);
+  font-size: 1.1rem;
+  direction: rtl;
+  color: var(--ivory-dim);
+  margin: 0;
+}
+
+.contact__footer-fr {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(245,240,232,.2);
+  margin: 0;
+}
+
+.contact__footer-year {
+  opacity: 0.7;
+}
+
+/* ── NAVIGATION DOTS ─────────────────────────────────────────────── */
+.nav-dots {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+.nav-dots__dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+
+.nav-dots__pip {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-30);
+  transition: background 0.3s, transform 0.3s;
+  display: block;
+}
+
+.nav-dots__dot--active .nav-dots__pip {
+  background: var(--terracotta);
+  transform: scale(1.6);
+}
+
+.nav-dots__tooltip {
+  position: absolute;
+  right: 1.5rem;
+  background: var(--ink);
+  color: var(--ivory);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+}
+
+.nav-dots__tooltip-ar {
+  font-family: var(--font-arabic);
+  font-size: 0.85rem;
+  direction: rtl;
+}
+
+/* On dark sections, make pip white */
+#seuil ~ * .nav-dots__pip,
+.threshold ~ * .nav-dots__pip {
+  background: rgba(245,240,232,.3);
+}
+
+/* ── VERSET DU JOUR ──────────────────────────────────────────────── */
+.verset {
+  position: relative;
+  background-color: var(--ink);
+  color: var(--ivory);
+  padding: var(--section-pad-y) 0;
+  overflow: hidden;
+}
+
+.verset::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    rgba(196,98,45,.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.verset__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 52rem;
+  position: relative;
+  z-index: 1;
+}
+
+.verset__header {
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+}
+
+.verset__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.verset__eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  flex-shrink: 0;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.verset__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.verset__arabic {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 2;
+  color: var(--ivory);
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.verset__divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--terracotta),
+    transparent
+  );
+  transform-origin: left;
+}
+
+.verset__french {
+  margin: 0;
+  text-align: center;
+}
+
+.verset__french p {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ivory-on-ink);
+  line-height: 1.9;
+  margin: 0;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.verset__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.verset__surah-ar {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  color: var(--terracotta);
+  direction: rtl;
+}
+
+.verset__reference {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+}
+
+/* ── ZIKR DU JOUR ────────────────────────────────────────────────── */
+.zikr {
+  position: relative;
+  background-color: var(--ivory-dark);
+  padding: var(--section-pad-y) 0;
+  overflow: hidden;
+}
+
+.zikr__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 48rem;
+}
+
+.zikr__header {
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.zikr__title {
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.zikr__title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 500;
+  direction: rtl;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.zikr__title-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.zikr__subtitle {
+  font-size: 0.95rem;
+  color: var(--ink-60);
+  font-style: italic;
+  margin: 0;
+}
+
+.zikr__card {
+  position: relative;
+  background: var(--ivory);
+  border: 1px solid var(--ink-10);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.zikr__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rem;
+  height: 3px;
+  background: var(--terracotta);
+}
+
+.zikr__rep-badge {
+  display: inline-block;
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--terracotta);
+  border: 1px solid var(--terracotta);
+  padding: 0.2em 0.75em;
+  margin-bottom: 1.5rem;
+}
+
+.zikr__arabic {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  direction: rtl;
+}
+
+.zikr__transliteration {
+  font-family: var(--font-serif);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-style: italic;
+  color: var(--terracotta);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.04em;
+}
+
+.zikr__french {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--ink-60);
+  margin: 0;
+  font-style: italic;
+}
+
+.zikr__virtue {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--terracotta);
+  background: var(--terracotta-08);
+}
+
+.zikr__virtue-icon {
+  color: var(--terracotta);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  padding-top: 0.35em;
+}
+
+.zikr__virtue-text {
+  font-size: 0.9rem;
+  color: var(--ink-60);
+  line-height: 1.85;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ── NOM DE DIEU DU JOUR ─────────────────────────────────────────── */
+.asma {
+  position: relative;
+  background-color: var(--ivory);
+  padding: var(--section-pad-y) 0;
+  overflow: hidden;
+}
+
+.asma__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 44rem;
+  text-align: center;
+}
+
+.asma__header {
+  margin-bottom: 3.5rem;
+}
+
+.asma__title {
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.asma__title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+  direction: rtl;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.asma__title-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.asma__subtitle {
+  font-size: 0.95rem;
+  color: var(--ink-60);
+  margin: 0;
+  font-style: italic;
+}
+
+.asma__display {
+  position: relative;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+  background: var(--ink);
+  color: var(--ivory);
+  margin-bottom: 3rem;
+}
+
+.asma__number {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 100;
+  color: var(--terracotta);
+  opacity: 0.18;
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+}
+
+.asma__arabic {
+  font-family: var(--font-arabic);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 500;
+  direction: rtl;
+  color: var(--ivory);
+  line-height: 1.5;
+  margin: 0 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.asma__transliteration {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  color: var(--terracotta);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+.asma__french {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--ivory-dim);
+  margin: 0;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+.asma__note {
+  font-size: 0.88rem;
+  color: var(--ink-60);
+  line-height: 2;
+  font-style: italic;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.asma__note span[lang="ar"] {
+  font-family: var(--font-arabic);
+  font-size: 1.05rem;
+  direction: rtl;
+  color: var(--ink);
+  font-style: normal;
+}
+
+.asma__note cite {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-30);
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+/* ── CALENDRIER ISLAMIQUE ────────────────────────────────────────── */
+.calendrier {
+  position: relative;
+  background-color: var(--ink);
+  color: var(--ivory);
+  padding: var(--section-pad-y) 0;
+  overflow: hidden;
+}
+
+.calendrier::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 80% 20%,
+    rgba(196,98,45,.05) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.calendrier__container {
+  width: var(--container-w);
+  margin: 0 auto;
+  max-width: 60rem;
+  position: relative;
+  z-index: 1;
+}
+
+.calendrier__header {
+  margin-bottom: 3.5rem;
+}
+
+.calendrier__title {
+  margin: 0 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calendrier__title-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 500;
+  direction: rtl;
+  color: var(--ivory);
+  line-height: 1.4;
+}
+
+.calendrier__title-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+}
+
+.calendrier__subtitle {
+  font-size: 0.95rem;
+  color: var(--ivory-dim);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Current Hijri date */
+.calendrier__current {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem;
+  border: 1px solid rgba(245,240,232,.12);
+  background: rgba(245,240,232,.04);
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+}
+
+.calendrier__current--unavailable {
+  color: var(--ivory-dim);
+  font-style: italic;
+}
+
+.calendrier__current-day {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 100;
+  color: var(--terracotta);
+  line-height: 1;
+  flex-shrink: 0;
+  letter-spacing: -0.04em;
+}
+
+.calendrier__current-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.calendrier__current-month-ar {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 500;
+  direction: rtl;
+  color: var(--ivory);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.calendrier__current-month-fr {
+  font-family: var(--font-serif);
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  color: var(--ivory-dim);
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.calendrier__current-meaning {
+  font-size: 0.82rem;
+  color: var(--terracotta);
+  letter-spacing: 0.06em;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Upcoming events */
+.calendrier__events {
+  margin-bottom: 3.5rem;
+}
+
+.calendrier__events-title {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin: 0 0 1.25rem;
+}
+
+.calendrier__events-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(245,240,232,.1);
+}
+
+.calendrier__event-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(245,240,232,.08);
+  flex-wrap: wrap;
+}
+
+.calendrier__event-item--today {
+  color: var(--terracotta);
+}
+
+.calendrier__event-date {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.78rem;
+  color: var(--terracotta);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  min-width: 10rem;
+}
+
+.calendrier__event-sep {
+  color: rgba(245,240,232,.25);
+  flex-shrink: 0;
+}
+
+.calendrier__event-name-ar {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  direction: rtl;
+  color: var(--ivory-on-ink);
+  flex-shrink: 0;
+}
+
+.calendrier__event-name-fr {
+  font-size: 0.88rem;
+  color: var(--ivory-dim);
+  font-style: italic;
+}
+
+/* 12-month grid */
+.calendrier__months {
+  margin-top: 1rem;
+}
+
+.calendrier__months-title {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+  margin: 0 0 1.5rem;
+}
+
+.calendrier__months-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(245,240,232,.08);
+}
+
+.calendrier__month-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid rgba(245,240,232,.06);
+  transition: background 0.2s;
+}
+
+.calendrier__month-item--active {
+  background: rgba(196,98,45,.1);
+  border-left: 2px solid var(--terracotta);
+  padding-left: calc(0.5rem - 2px);
+}
+
+.calendrier__month-num {
+  font-family: 'DM Mono', 'Courier New', monospace;
+  font-size: 0.7rem;
+  color: rgba(245,240,232,.25);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+  min-width: 1.8rem;
+}
+
+.calendrier__month-item--active .calendrier__month-num {
+  color: var(--terracotta);
+}
+
+.calendrier__month-ar {
+  font-family: var(--font-arabic);
+  font-size: 0.95rem;
+  direction: rtl;
+  color: var(--ivory-on-ink);
+  flex-shrink: 0;
+}
+
+.calendrier__month-fr {
+  font-size: 0.82rem;
+  color: var(--ivory-dim);
+  letter-spacing: 0.04em;
+  flex: 1;
+}
+
+.calendrier__month-current-badge {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  border: 1px solid rgba(196,98,45,.4);
+  padding: 0.1em 0.45em;
+  flex-shrink: 0;
+}
+
+/* ── KEYFRAME ANIMATIONS ─────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(196,98,45,.5); }
+  70% { box-shadow: 0 0 0 8px rgba(196,98,45,0); }
+  100% { box-shadow: 0 0 0 0 rgba(196,98,45,0); }
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media (max-width: 48rem) {
+  .nav-dots {
+    display: none;
+  }
+
+  .history__chapter {
+    grid-template-columns: 1fr;
+  }
+
+  .history__chapter-inner {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .history__chapter--right {
+    margin-left: 0;
+  }
+
+  .activity-item--offset {
+    margin-left: 0;
+  }
+
+  .prayer-row__label {
+    display: none;
+  }
+
+  .prayers__title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .community__filters {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
